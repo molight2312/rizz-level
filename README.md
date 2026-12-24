@@ -4,9 +4,9 @@ Ein deutsches Flirt-Spiel als Chat-Simulator. Du schreibst mit erwachsenen, frei
 
 ## Spielen
 
-https://claude.ai/artifact/Apy3Yvx1uvp3tBMtcWvrSu
+Website: https://molight2312.github.io/rizz-level/
 
-Zum Chatten brauchst du ein Claude-Konto.
+Direkt zum Chat: https://claude.ai/artifact/Apy3Yvx1uvp3tBMtcWvrSu (Claude-Konto nötig)
 
 ## Inhalt
 
@@ -17,4 +17,4 @@ Zum Chatten brauchst du ein Claude-Konto.
 
 ## Hinweis
 
-Die Antworten kommen über die Claude-Schnittstelle von claude.ai-Artefakten (`window.claude`). Öffnest du `index.html` lokal oder über GitHub Pages, siehst du die Oberfläche, aber die Frauen antworten nicht.
+Die Antworten kommen über die Claude-Schnittstelle von claude.ai-Artefakten (`window.claude`). Die Website zeigt das Spiel und leitet zum Chatten dorthin weiter.

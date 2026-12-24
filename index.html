@@ -102,7 +102,7 @@ dialog form{display:grid;gap:14px}label{display:grid;gap:5px;font-weight:700}
 
 <section id="home">
  <div class="wrap">
-  <div class="top"><div><h1>Klär dir ein Date</h1><p>Jede Frau denkt selbst, hat ihre eigene Laune und ein Geheimnis, das du nicht kennst. Jeder Chat wird neu ausgewürfelt. Nicht jede will daten. Merkst du das und bleibst fair, gibt es trotzdem XP.</p></div>
+  <div class="top"><div><h1>Klär dir ein Date</h1><p>Jede Frau denkt selbst, hat ihre eigene Laune und ein Geheimnis, das du nicht kennst. Jeder Chat wird neu ausgewürfelt. Nicht jede will daten. Merkst du das und bleibst fair, gibt es trotzdem XP.</p><p id="web" hidden>Gechattet wird auf claude.ai, dort spielt Claude die Frauen. Du brauchst ein Claude-Konto.</p></div>
   <div class="acts"><button id="resume" hidden></button><button id="rand">Zufallsmatch</button></div></div>
   <div class="grid" id="cards"></div>
  </div>
@@ -328,7 +328,10 @@ function finish(c,k,o={}){const l=lvl(S.xp),g=c.g;let xp;
  if(k==='date'){S.dates.unshift({n:g.n,wo:c.res.wo,wann:c.res.wann});S.dates.length=Math.min(S.dates.length,40)}}
 function stop(){ctl?.abort();ctl=null;busy=false;hide=0}
 function confirmBox(q,p,y){$('aq').textContent=q;$('ap').textContent=p;$('ay').textContent=y;const d=$('ask');d.returnValue='';d.showModal();return new Promise(r=>d.addEventListener('close',()=>r(d.returnValue==='y'),{once:true}))}
-async function start(g){if(S.chat&&!S.chat.res&&!await confirmBox('Neuen Chat starten?',`Dein Chat mit ${S.chat.g.n} geht dabei verloren.`,'Neu starten'))return;stop();begin(g)}
+// Außerhalb von claude.ai (z. B. GitHub Pages) gibt es keine Antworten: dann zum spielbaren Link
+const PLAY='https://claude.ai/artifact/Apy3Yvx1uvp3tBMtcWvrSu', web=!window.claude;
+if(web){$('web').hidden=false;$('prof').hidden=true;$('rand').textContent='Jetzt spielen'}
+async function start(g){if(web){location.href=PLAY;return}if(S.chat&&!S.chat.res&&!await confirmBox('Neuen Chat starten?',`Dein Chat mit ${S.chat.g.n} geht dabei verloren.`,'Neu starten'))return;stop();begin(g)}
 
 $('cards').onclick=e=>{const b=e.target.closest('.card');if(b&&!b.disabled)start(GIRLS[b.dataset.i])};
 $('rand').onclick=()=>start(randGirl());
